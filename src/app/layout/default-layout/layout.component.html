@@ -1,0 +1,75 @@
+<!-- ─── Sidebar ──────────────────────────────────────────────────── -->
+<aside class="app-sidebar" [class.is-open]="sidebarOpen">
+  <div class="sidebar-header">
+    <a routerLink="/home" class="sidebar-brand" title="Início">
+      <!-- @todo: Substitua pelo logo do seu projeto -->
+      <span class="sidebar-logo-icon">
+        <i class="bi bi-layers-fill"></i>
+      </span>
+      <span class="sidebar-logo-text">RML Template</span>
+    </a>
+  </div>
+
+  <nav class="sidebar-nav">
+    @for (item of navItems; track item.label; let i = $index) {
+      @if (item.children?.length) {
+        <div class="nav-group" [class.is-open]="isGroupOpen(i)">
+          <button type="button" class="nav-link nav-group-toggle" (click)="toggleGroup(i)" [attr.aria-expanded]="isGroupOpen(i)">
+            <i class="nav-icon bi bi-{{ item.icon }}"></i>
+            <span class="nav-label">{{ item.label }}</span>
+            <i class="bi bi-chevron-down nav-chevron"></i>
+          </button>
+          @if (isGroupOpen(i)) {
+            <ul class="nav-group-items">
+              @for (child of item.children; track child.label) {
+                <li>
+                  <a class="nav-link nav-child" [routerLink]="child.route" routerLinkActive="active">
+                    <i class="nav-icon bi bi-{{ child.icon }}"></i>
+                    <span class="nav-label">{{ child.label }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      } @else {
+        <a class="nav-link" [routerLink]="item.route" routerLinkActive="active" [title]="item.label">
+          <i class="nav-icon bi bi-{{ item.icon }}"></i>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      }
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <button type="button" class="nav-link w-100" (click)="onLogout()" title="Sair">
+      <i class="nav-icon bi bi-box-arrow-right"></i>
+      <span class="nav-label">Sair</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ─── Main content ─────────────────────────────────────────────── -->
+<div class="app-wrapper" [class.is-expanded]="sidebarOpen">
+  <app-toast />
+
+  <!-- Header -->
+  <header class="app-header">
+    <button type="button" class="hamburger-btn" (click)="toggleSidebar()" aria-label="Menu">
+      <i class="bi" [class.bi-list]="!sidebarOpen" [class.bi-x-lg]="sidebarOpen"></i>
+    </button>
+
+    <div class="header-spacer"></div>
+
+    <!-- Conta do usuário -->
+    <div class="header-user">
+      <i class="bi bi-person-circle me-2"></i>
+      <span class="user-name">{{ user?.name ?? 'Usuário' }}</span>
+    </div>
+  </header>
+
+  <!-- Conteúdo da rota -->
+  <main class="app-main">
+    <router-outlet />
+  </main>
+</div>

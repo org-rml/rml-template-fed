@@ -1,0 +1,41 @@
+// Importa variáveis e mixins customizados antes do Bootstrap
+@use 'variables' as *;
+
+// Bootstrap 5
+@use 'bootstrap/scss/bootstrap';
+
+// Bootstrap Icons
+@use 'bootstrap-icons/font/bootstrap-icons';
+
+// Estilos globais da aplicação
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: $bg-app;
+  color: $text-primary;
+}
+
+// Transições suaves globais
+*,
+*::before,
+*::after {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+// Scrollbar customizada (WebKit)
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.35);
+  }
+}

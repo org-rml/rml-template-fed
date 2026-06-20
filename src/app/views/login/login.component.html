@@ -1,0 +1,70 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <!-- @todo: Substitua pelo logo/nome do seu projeto -->
+      <i class="bi bi-layers-fill login-logo"></i>
+      <h1 class="login-title">RML Template</h1>
+      <p class="login-subtitle">Acesse sua conta para continuar</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <!-- E-mail -->
+      <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            [class.is-invalid]="emailCtrl?.invalid && emailCtrl?.touched"
+            formControlName="email"
+            placeholder="seu@email.com"
+            autocomplete="email"
+          />
+        </div>
+        @if (emailCtrl?.invalid && emailCtrl?.touched) {
+          <div class="invalid-feedback d-block">
+            @if (emailCtrl?.hasError('required')) { E-mail é obrigatório. }
+            @if (emailCtrl?.hasError('email')) { Informe um e-mail válido. }
+          </div>
+        }
+      </div>
+
+      <!-- Senha -->
+      <div class="mb-4">
+        <label for="password" class="form-label">Senha</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control"
+            [class.is-invalid]="passwordCtrl?.invalid && passwordCtrl?.touched"
+            formControlName="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <button type="button" class="btn btn-outline-secondary" (click)="showPassword = !showPassword" tabindex="-1">
+            <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+        @if (passwordCtrl?.invalid && passwordCtrl?.touched) {
+          <div class="invalid-feedback d-block">
+            @if (passwordCtrl?.hasError('required')) { Senha é obrigatória. }
+            @if (passwordCtrl?.hasError('minlength')) { A senha deve ter no mínimo 6 caracteres. }
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="isSubmitting">
+        @if (isSubmitting) {
+          <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+          Entrando...
+        } @else {
+          <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
+        }
+      </button>
+    </form>
+  </div>
+</div>

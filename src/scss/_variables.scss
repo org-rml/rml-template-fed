@@ -1,0 +1,32 @@
+// ─── Paleta principal ──────────────────────────────────────────
+$primary: #4f46e5;
+$primary-dark: #3730a3;
+$primary-light: #818cf8;
+
+$success: #16a34a;
+$danger: #dc2626;
+$warning: #d97706;
+$info: #0891b2;
+
+// ─── Backgrounds ───────────────────────────────────────────────
+$bg-app: #f8fafc;
+$bg-sidebar: #0f172a;
+$bg-sidebar-hover: rgba(255, 255, 255, 0.08);
+$bg-sidebar-active: rgba(79, 70, 229, 0.35);
+
+// ─── Textos ────────────────────────────────────────────────────
+$text-primary: #1e293b;
+$text-muted: #64748b;
+$text-sidebar: rgba(226, 232, 240, 0.9);
+
+// ─── Layout ────────────────────────────────────────────────────
+$sidebar-width-collapsed: 3.5rem;
+$sidebar-width-expanded: 15rem;
+$header-height: 3.5rem;
+
+// ─── Override Bootstrap ────────────────────────────────────────
+$font-size-base: 0.9rem;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+$box-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+$box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
