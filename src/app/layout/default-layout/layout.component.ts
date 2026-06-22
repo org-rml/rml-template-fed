@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AuthService, LoggedInUser } from '../../auth/auth.service';
+import { AuthService } from '../../auth/auth.service';
+import { LoggedInUser } from '../../auth/auth.model';
 import { ToastComponent } from '../../core/components/toast/toast.component';
 import { AbstractComponent } from '../../core/components/abstract.component';
 

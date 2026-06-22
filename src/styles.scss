@@ -1,5 +1,5 @@
 // Importa variáveis e mixins customizados antes do Bootstrap
-@use 'variables' as *;
+@use 'scss/variables' as *;
 
 // Bootstrap 5
 @use 'bootstrap/scss/bootstrap';

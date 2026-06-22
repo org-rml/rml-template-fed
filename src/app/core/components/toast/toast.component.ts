@@ -1,8 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { ToastState } from '../../services/notification/notification.service';
 
 @Component({
   selector: 'app-toast',
+  imports: [NgClass],
   template: `
     @if (state.visible) {
       <div

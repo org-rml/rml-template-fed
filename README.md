@@ -26,7 +26,7 @@ Template moderno e pronto para produção, baseado na arquitetura do **fed-node-
 ### Instalação
 
 ```bash
-npm install --legacy-peer-deps
+npm install --legacy-peer-deps --userconfig .npmrc-personal
 ```
 
 ### Desenvolvimento

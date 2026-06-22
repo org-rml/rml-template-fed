@@ -33,7 +33,7 @@ export class AuthService {
 
   login(credentials: LoginCredentials) {
     return this.http.post<AuthResponse>(`${this.API_URL}/login`, credentials).pipe(
-      tap((response) => {
+      tap((response: AuthResponse) => {
         if (response.token) {
           const user: LoggedInUser = { name: response.name, email: response.email, profile: response.profile };
           this.persistSession(response.token, user);
